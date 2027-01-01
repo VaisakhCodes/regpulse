@@ -5,9 +5,9 @@
 | Field | Value |
 | --- | --- |
 | Last updated | 2027-01-01 |
-| Baseline commit | `a98b798` |
-| Active phase | Phase 2 — System architecture and technology selection |
-| Active task | Task 2.2 — System Architecture & Mermaid Diagrams |
+| Baseline commit | `560904b` |
+| Active phase | Phase 3 — Repository and local development environment setup |
+| Active task | Task 3.1 — Repository Hygiene, Scaffold & Read-Only Host Diagnostic |
 | Status | IN PROGRESS |
 
 ## Summary
@@ -16,7 +16,7 @@ RegPulse is a self-hosted engine for detecting changes in regulatory guidance, v
 
 ## Milestones and commit history
 
-[Verified Baseline] The four commit entries match the history of `main` at the baseline. The README records the original bootstrap phase. This overview tracks the current task.
+[Verified Baseline] The five commit entries match the history of `main` at the baseline. The README records the original bootstrap phase. This overview tracks the current task.
 
 | Phase | Task | Milestone | Commit or status |
 | --- | --- | --- | --- |
@@ -25,7 +25,8 @@ RegPulse is a self-hosted engine for detecting changes in regulatory guidance, v
 | 1 | 1.1 | Product Requirements Document | `c8c7586` Add the RegPulse product requirements document |
 | 1 | 1.2 | Project context overview | `46b67d9` Add the RegPulse project context overview and phase roadmap |
 | 2 | 2.1 | Architecture Decision Records & Zero-Cost Technology Stack | `a98b798` Add architecture decision records and zero-cost technology stack |
-| 2 | 2.2 | System Architecture & Mermaid Diagrams | PENDING MANUAL COMMIT |
+| 2 | 2.2 | System Architecture & Mermaid Diagrams | `560904b` Document RegPulse system architecture and recovery flows |
+| 3 | 3.1 | Repository Hygiene, Scaffold & Read-Only Host Diagnostic | PENDING MANUAL COMMIT |
 
 ## Repository document index
 
@@ -33,15 +34,23 @@ RegPulse is a self-hosted engine for detecting changes in regulatory guidance, v
 | --- | --- | --- |
 | [README.md](../README.md) | Tracked | Product introduction and bootstrap status |
 | [.gitignore](../.gitignore) | Tracked | Environment, dependency, build and runtime exclusions |
+| [.gitattributes](../.gitattributes) | Pending manual commit | Text line endings and binary file handling |
+| [.env.example](../.env.example) | Pending manual commit | Local configuration defaults and empty secret fields |
 | [docs/PRD.md](PRD.md) | Tracked | Product requirements, scope and release gates |
 | [docs/PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) | Tracked | Current project overview and roadmap |
 | [docs/DECISIONS.md](DECISIONS.md) | Tracked | Architecture decisions and rationale |
 | [docs/TECH_STACK.md](TECH_STACK.md) | Tracked | Zero-cost audit and runtime compatibility |
-| [docs/ARCHITECTURE.md](ARCHITECTURE.md) | Pending manual commit | Component boundaries and execution flows |
+| [docs/ARCHITECTURE.md](ARCHITECTURE.md) | Tracked | Component boundaries and execution flows |
+| `backend/` | Pending manual commit | FastAPI core and domain modules |
+| `frontend/` | Pending manual commit | React operations console |
+| `n8n/workflows/` | Pending manual commit | Credential-free workflow exports |
+| `fixtures/` | Pending manual commit | Synthetic inputs for isolated transport |
+| `scripts/` | Pending manual commit | Operator checks and snapshot export |
+| `infra/` | Pending manual commit | Local deployment configuration |
 
 ### Planned files
 
-[Target] These documents and the configuration example are planned.
+[Target] These documents are planned.
 
 | Path | Intended coverage |
 | --- | --- |
@@ -56,7 +65,6 @@ RegPulse is a self-hosted engine for detecting changes in regulatory guidance, v
 | `docs/COST_TRACKER.md` | Dependency terms and incremental spend |
 | `docs/KNOWN_ISSUES.md` | Reproduction steps and workarounds |
 | `docs/CHANGELOG.md` | Release changes |
-| `.env.example` | Configuration keys with safe example values |
 
 ## PRD snapshot
 
@@ -113,8 +121,8 @@ RegPulse is a self-hosted engine for detecting changes in regulatory guidance, v
 | --- | --- | --- |
 | 0 | Project research and validation | APPROVED |
 | 1 | Requirements and technical specifications | APPROVED |
-| 2 | System architecture and technology selection | IN PROGRESS |
-| 3 | Repository and local development environment setup | NOT STARTED |
+| 2 | System architecture and technology selection | APPROVED |
+| 3 | Repository and local development environment setup | IN PROGRESS |
 | 4 | Database design and implementation | NOT STARTED |
 | 5 | Authentication, authorization, and security foundations | NOT STARTED |
 | 6 | n8n infrastructure setup | NOT STARTED |
@@ -139,16 +147,16 @@ RegPulse is a self-hosted engine for detecting changes in regulatory guidance, v
 - INR 0 ($0) incremental spend. Exclude paid APIs, mandatory cards, trials and overage exposure.
 - Keep heavy models and headless Chromium outside the core path.
 - Use n8n Community Edition under the source-available Sustainable Use License, outside OSI open source. Keep deployment self-hosted and avoid resale or white-label hosting.
-- Phase 0 selected n8n 3.7.9, PostgreSQL 17 or 18, Python 3.12+, FastAPI and a static React, Vite and TypeScript bundle. [Verify Live] Confirm the build and choose one database version in Phase 2.
+- Phase 0 selected n8n 3.7.9, PostgreSQL 17 or 18, Python 3.12+, FastAPI and a static React, Vite and TypeScript bundle. [Verify Live] Confirm the build and database compatibility before pinning versions.
 - **Strategy A** — Run locally during operator uptime. Sleep interrupts polling. [Verify Live] Review Quick Tunnel access before supervised synthetic demos.
 - **Strategy B** — Export a read-only synthetic snapshot. [Verify Live] Check Cloudflare Pages Free eligibility before optional publication.
 - **Strategy C** — Future paid VPS migration outside the current budget.
 
 [Estimate] The [feasibility analysis](PRD.md#section-21) budgets 89–128 hours at 10–14 hours per week. At roughly 12 hours per week the first slice takes 4–5 weeks and the full effort 8–11 weeks.
 
-## Phase 2 open questions
+## Open questions carried forward from Phase 2
 
-[Verify Live] Resolve or explicitly defer all **8 open questions** from [PRD section 22](PRD.md#section-22) in architecture decisions.
+[Verify Live] The architecture decisions carry forward the **8 open questions** from [PRD section 22](PRD.md#section-22).
 
 1. Which Windows runtime fits memory and licensing constraints? Compare native execution, Podman and Docker Desktop at idle and during a poll.
 2. Is n8n 3.7.9 available under the reviewed terms? Confirm PostgreSQL 17/18 compatibility, Wait authentication, persistence, pruning and template imports.
@@ -162,3 +170,5 @@ RegPulse is a self-hosted engine for detecting changes in regulatory guidance, v
 ## Pending decisions and blockers
 
 [Target] Four [architecture decisions](DECISIONS.md) remain Proposed pending human sign-off. ADR-003 recommends native Windows first, ADR-004 PostgreSQL 17 subject to compatibility, ADR-006 plain CSS custom properties and ADR-011 Apache-2.0 for original work. Runtime confirmation also requires the Phase 3 memory check.
+
+[Target] Canonical JCS audit-ledger test vectors are deferred to Phase 4 for `docs/DATABASE.md` under ADR-009.
