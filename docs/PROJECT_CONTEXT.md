@@ -5,9 +5,9 @@
 | Field | Value |
 | --- | --- |
 | Last updated | 2027-01-01 |
-| Baseline commit | `c8c7586` |
-| Active phase | Phase 1 — Requirements & Technical Specifications |
-| Active task | Task 1.2 — Project Context Overview |
+| Baseline commit | `46b67d9` |
+| Active phase | Phase 2 — System architecture and technology selection |
+| Active task | Task 2.1 — Architecture Decision Records & Zero-Cost Technology Stack |
 | Status | IN PROGRESS |
 
 ## Summary
@@ -16,14 +16,15 @@ RegPulse is a self-hosted engine for detecting changes in regulatory guidance, v
 
 ## Milestones and commit history
 
-[Verified Baseline] The two commit entries match the history of `main` at the baseline. The README records the original bootstrap phase. This overview tracks the current task.
+[Verified Baseline] The three commit entries match the history of `main` at the baseline. The README records the original bootstrap phase. This overview tracks the current task.
 
 | Phase | Task | Milestone | Commit or status |
 | --- | --- | --- | --- |
 | 0 | 0.1 | Project discovery and selection | RegPulse selected |
 | 0 | 0.2 | Repository setup | `d11ce9c` Initialize RegPulse repository with starter README and gitignore |
 | 1 | 1.1 | Product Requirements Document | `c8c7586` Add the RegPulse product requirements document |
-| 1 | 1.2 | Project context overview | PENDING MANUAL COMMIT |
+| 1 | 1.2 | Project context overview | `46b67d9` Add the RegPulse project context overview and phase roadmap |
+| 2 | 2.1 | Architecture Decision Records & Zero-Cost Technology Stack | PENDING MANUAL COMMIT |
 
 ## Repository document index
 
@@ -32,7 +33,9 @@ RegPulse is a self-hosted engine for detecting changes in regulatory guidance, v
 | [README.md](../README.md) | Tracked | Product introduction and bootstrap status |
 | [.gitignore](../.gitignore) | Tracked | Environment, dependency, build and runtime exclusions |
 | [docs/PRD.md](PRD.md) | Tracked | Product requirements, scope and release gates |
-| [docs/PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) | Pending manual commit | Current project overview and roadmap |
+| [docs/PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) | Tracked | Current project overview and roadmap |
+| [docs/DECISIONS.md](DECISIONS.md) | Pending manual commit | Architecture decisions and rationale |
+| [docs/TECH_STACK.md](TECH_STACK.md) | Pending manual commit | Zero-cost audit and runtime compatibility |
 
 ### Planned files
 
@@ -41,8 +44,6 @@ RegPulse is a self-hosted engine for detecting changes in regulatory guidance, v
 | Path | Intended coverage |
 | --- | --- |
 | `docs/ARCHITECTURE.md` | Component boundaries and execution flows |
-| `docs/TECH_STACK.md` | Runtime choices and version compatibility |
-| `docs/DECISIONS.md` | Architecture decisions and rationale |
 | `docs/ROADMAP.md` | Phase names, dependencies and approval gates |
 | `docs/PROGRESS.md` | Task status and evidence |
 | `docs/DATABASE.md` | Data model, migrations and constraints |
@@ -110,8 +111,8 @@ RegPulse is a self-hosted engine for detecting changes in regulatory guidance, v
 | Phase | Name | Current status |
 | --- | --- | --- |
 | 0 | Project research and validation | APPROVED |
-| 1 | Requirements and technical specifications | IN PROGRESS |
-| 2 | System architecture and technology selection | NOT STARTED |
+| 1 | Requirements and technical specifications | APPROVED |
+| 2 | System architecture and technology selection | IN PROGRESS |
 | 3 | Repository and local development environment setup | NOT STARTED |
 | 4 | Database design and implementation | NOT STARTED |
 | 5 | Authentication, authorization, and security foundations | NOT STARTED |
@@ -159,4 +160,4 @@ RegPulse is a self-hosted engine for detecting changes in regulatory guidance, v
 
 ## Pending decisions and blockers
 
-Task 1.2 has no implementation blockers. Review the overview before its manual commit. Phase 2 decisions and roadmap alignment remain open.
+[Target] Four [architecture decisions](DECISIONS.md) remain Proposed pending human sign-off. ADR-003 recommends native Windows first, ADR-004 PostgreSQL 17 subject to compatibility, ADR-006 plain CSS custom properties and ADR-011 Apache-2.0 for original work. Runtime confirmation also requires the Phase 3 memory check.
