@@ -5,9 +5,9 @@
 | Field | Value |
 | --- | --- |
 | Last updated | 2027-01-01 |
-| Baseline commit | `46b67d9` |
+| Baseline commit | `a98b798` |
 | Active phase | Phase 2 — System architecture and technology selection |
-| Active task | Task 2.1 — Architecture Decision Records & Zero-Cost Technology Stack |
+| Active task | Task 2.2 — System Architecture & Mermaid Diagrams |
 | Status | IN PROGRESS |
 
 ## Summary
@@ -16,7 +16,7 @@ RegPulse is a self-hosted engine for detecting changes in regulatory guidance, v
 
 ## Milestones and commit history
 
-[Verified Baseline] The three commit entries match the history of `main` at the baseline. The README records the original bootstrap phase. This overview tracks the current task.
+[Verified Baseline] The four commit entries match the history of `main` at the baseline. The README records the original bootstrap phase. This overview tracks the current task.
 
 | Phase | Task | Milestone | Commit or status |
 | --- | --- | --- | --- |
@@ -24,7 +24,8 @@ RegPulse is a self-hosted engine for detecting changes in regulatory guidance, v
 | 0 | 0.2 | Repository setup | `d11ce9c` Initialize RegPulse repository with starter README and gitignore |
 | 1 | 1.1 | Product Requirements Document | `c8c7586` Add the RegPulse product requirements document |
 | 1 | 1.2 | Project context overview | `46b67d9` Add the RegPulse project context overview and phase roadmap |
-| 2 | 2.1 | Architecture Decision Records & Zero-Cost Technology Stack | PENDING MANUAL COMMIT |
+| 2 | 2.1 | Architecture Decision Records & Zero-Cost Technology Stack | `a98b798` Add architecture decision records and zero-cost technology stack |
+| 2 | 2.2 | System Architecture & Mermaid Diagrams | PENDING MANUAL COMMIT |
 
 ## Repository document index
 
@@ -34,8 +35,9 @@ RegPulse is a self-hosted engine for detecting changes in regulatory guidance, v
 | [.gitignore](../.gitignore) | Tracked | Environment, dependency, build and runtime exclusions |
 | [docs/PRD.md](PRD.md) | Tracked | Product requirements, scope and release gates |
 | [docs/PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) | Tracked | Current project overview and roadmap |
-| [docs/DECISIONS.md](DECISIONS.md) | Pending manual commit | Architecture decisions and rationale |
-| [docs/TECH_STACK.md](TECH_STACK.md) | Pending manual commit | Zero-cost audit and runtime compatibility |
+| [docs/DECISIONS.md](DECISIONS.md) | Tracked | Architecture decisions and rationale |
+| [docs/TECH_STACK.md](TECH_STACK.md) | Tracked | Zero-cost audit and runtime compatibility |
+| [docs/ARCHITECTURE.md](ARCHITECTURE.md) | Pending manual commit | Component boundaries and execution flows |
 
 ### Planned files
 
@@ -43,7 +45,6 @@ RegPulse is a self-hosted engine for detecting changes in regulatory guidance, v
 
 | Path | Intended coverage |
 | --- | --- |
-| `docs/ARCHITECTURE.md` | Component boundaries and execution flows |
 | `docs/ROADMAP.md` | Phase names, dependencies and approval gates |
 | `docs/PROGRESS.md` | Task status and evidence |
 | `docs/DATABASE.md` | Data model, migrations and constraints |
